@@ -74,3 +74,7 @@ Flags: `--accounts a,b` restrict to owned handles · `--own` original posts only
 · `--chart` also emit the HTML · `--out <base>` output path prefix.
 
 Price data: GeckoTerminal (free, no key). No mocks, no synthetic data.
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/tweet-price&type=Date)](https://www.star-history.com/#nirholas/tweet-price&Date)
