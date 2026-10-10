@@ -1,0 +1,25 @@
+# tweet-price
+
+> Interactive chart that correlates $THREE token price action with X posts, plotting each post as an avatar bubble on the candles.
+
+tweet-price is an open-source repository by nirholas, part of the three.ws ecosystem.
+
+## Docs
+
+- [README](https://github.com/nirholas/tweet-price/blob/HEAD/README.md): install, usage and reference
+- [What's here](https://github.com/nirholas/tweet-price/blob/HEAD/README.md#whats-here)
+- [The chart (out/chart.html)](https://github.com/nirholas/tweet-price/blob/HEAD/README.md#the-chart-outcharthtml)
+- [How returns are measured](https://github.com/nirholas/tweet-price/blob/HEAD/README.md#how-returns-are-measured)
+- [Key findings (original posts only, Apr 29: Jun 15 2026, n=405)](https://github.com/nirholas/tweet-price/blob/HEAD/README.md#key-findings-original-posts-only-apr-29-jun-15-2026-n405)
+- [Regenerate](https://github.com/nirholas/tweet-price/blob/HEAD/README.md#regenerate)
+- [AGENTS.md](https://github.com/nirholas/tweet-price/blob/HEAD/AGENTS.md): guidance for coding agents
+- [Full text for LLMs](https://github.com/nirholas/tweet-price/blob/HEAD/llms-full.txt): the README inlined
+
+## Project
+
+- [Source](https://github.com/nirholas/tweet-price)
+- [Issues](https://github.com/nirholas/tweet-price/issues)
+- [Discussions](https://github.com/nirholas/tweet-price/discussions)
+- [Homepage](https://nirholas.github.io/tweet-price/)
+- [three.ws](https://three.ws): the platform this is part of
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
