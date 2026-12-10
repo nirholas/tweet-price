@@ -9,5 +9,5 @@
     "generate": "node generate.mjs --accounts trythreews,nichxbt --own --chart data/trythreews_tweets_2026-06-15.json \"data/nichxbt_tweets_2026-06-15.json\" \"data/nichxbt_tweets_2026-06-15 (1).json\" \"data/nichxbt_tweets_2026-06-15 (2).json\" \"data/i_tweets_2026-06-15.json\" \"data/i_tweets_2026-06-15 (1).json\" --out out/chart && cp out/chart.html index.html",
     "generate:fetch": "node generate.mjs --accounts trythreews,nichxbt --fetch-tweets --chart --out out/chart && cp out/chart.html index.html"
   },
-  "engines": { "node": ">=18" }
+  "engines": { "node": "^22.20.0 || >=24.5.0" }
 }
