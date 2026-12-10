@@ -3,11 +3,36 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Correlate $THREE token price with three.ws X posts and render an interactive avatar-bubble chart",
-  "bin": { "tweet-price-charts": "generate.mjs" },
+  "description": "Interactive chart that plots X posts as avatar bubbles on the $THREE price candles and measures the price return after each post",
+  "keywords": [
+    "crypto",
+    "solana",
+    "price-chart",
+    "candlestick-chart",
+    "twitter",
+    "x",
+    "social-signals",
+    "geckoterminal",
+    "lightweight-charts",
+    "data-visualization",
+    "event-study"
+  ],
+  "homepage": "https://three.surf/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/tweet-price.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/tweet-price/issues"
+  },
+  "bin": {
+    "tweet-price-charts": "generate.mjs"
+  },
   "scripts": {
     "generate": "node generate.mjs --accounts trythreews,nichxbt --own --chart data/trythreews_tweets_2026-06-15.json \"data/nichxbt_tweets_2026-06-15.json\" \"data/nichxbt_tweets_2026-06-15 (1).json\" \"data/nichxbt_tweets_2026-06-15 (2).json\" \"data/i_tweets_2026-06-15.json\" \"data/i_tweets_2026-06-15 (1).json\" --out out/chart && cp out/chart.html index.html",
     "generate:fetch": "node generate.mjs --accounts trythreews,nichxbt --fetch-tweets --chart --out out/chart && cp out/chart.html index.html"
   },
-  "engines": { "node": "^22.20.0 || >=24.5.0" }
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  }
 }

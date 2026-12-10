@@ -2,7 +2,7 @@
 // Correlate $THREE price action with three.ws X (Twitter) posts.
 //
 // Usage:
-//   node scripts/x-post-price-correlation.mjs <posts1.json> [posts2.json ...] [--out reports/x-price]
+//   node generate.mjs <posts1.json> [posts2.json ...] [--accounts a,b] [--own] [--chart] [--out out/chart]
 //
 // Handles the three.ws scraper schema ({ tweets:[{ text, timestamp, metrics:{likes,
 // retweets,replies,views}, type:{isRetweet,isReply}, url }] }) as well as generic
@@ -24,7 +24,7 @@ const GT = 'https://api.geckoterminal.com/api/v2/networks/solana';
 
 const args = process.argv.slice(2);
 const outArg = args.indexOf('--out');
-const outBase = outArg !== -1 ? args[outArg + 1] : 'scripts/.corr-out';
+const outBase = outArg !== -1 ? args[outArg + 1] : 'out/chart';
 const acctArg = args.indexOf('--accounts');
 const ACCOUNTS = acctArg !== -1 ? args[acctArg + 1].toLowerCase().split(',') : null;
 const ownOnly = args.includes('--own');
@@ -124,10 +124,16 @@ async function getJson(url, tries = 4) {
     try {
       const res = await fetch(url, { headers: { accept: 'application/json' } });
       if (res.status === 429) { await sleep(2000 * (i + 1)); continue; }
+      if (res.status === 401 || res.status === 403) {
+        const e = new Error(`HTTP ${res.status}`);
+        e.status = res.status;
+        e.fatal = true;
+        throw e;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.json();
     } catch (err) {
-      if (i === tries - 1) throw err;
+      if (err.fatal || i === tries - 1) throw err;
       await sleep(1000 * (i + 1));
     }
   }
@@ -198,7 +204,15 @@ async function fetchOhlcv(timeframe, aggregate, earliestSec) {
   let before = Math.floor(Date.now() / 1000) + 3600;
   for (let page = 0; page < 12; page++) {
     const url = `${GT}/pools/${POOL}/ohlcv/${timeframe}?aggregate=${aggregate}&limit=1000&before_timestamp=${before}`;
-    const j = await getJson(url);
+    let j;
+    try {
+      j = await getJson(url);
+    } catch (err) {
+      // The public GeckoTerminal API refuses anything older than 180 days with a 401.
+      // Keep the candles already collected instead of failing the whole run.
+      if (err.status === 401 && out.length) break;
+      throw err;
+    }
     const list = j?.data?.attributes?.ohlcv_list || [];
     if (!list.length) break;
     out.push(...list);
@@ -278,7 +292,20 @@ function buildChartHtml(payload) {
   const TEMPLATE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>three.ws · posts vs price</title>
+<title>Posts vs $THREE price: every X post plotted on the candles</title>
+<meta name="description" content="Interactive $THREE/SOL candlestick chart (15m, 1h, 1d) with every X post from @trythreews and @nichxbt plotted as an avatar bubble, plus the measured +1h, +4h and +24h price return after each post."/>
+<link rel="canonical" href="https://three.surf/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="tweet-price"/>
+<meta property="og:url" content="https://three.surf/"/>
+<meta property="og:title" content="Posts vs $THREE price: every X post plotted on the candles"/>
+<meta property="og:description" content="Interactive $THREE/SOL candlestick chart (15m, 1h, 1d) with every X post from @trythreews and @nichxbt plotted as an avatar bubble, plus the measured +1h, +4h and +24h price return after each post."/>
+<meta property="og:image" content="https://three.surf/assets/trythreews.jpg"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="Posts vs $THREE price: every X post plotted on the candles"/>
+<meta name="twitter:description" content="Interactive $THREE/SOL candlestick chart (15m, 1h, 1d) with every X post from @trythreews and @nichxbt plotted as an avatar bubble, plus the measured +1h, +4h and +24h price return after each post."/>
+<meta name="twitter:image" content="https://three.surf/assets/trythreews.jpg"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "tweet-price", "description": "Interactive $THREE/SOL candlestick chart (15m, 1h, 1d) with every X post from @trythreews and @nichxbt plotted as an avatar bubble, plus the measured +1h, +4h and +24h price return after each post.", "url": "https://three.surf/", "image": "https://three.surf/assets/trythreews.jpg", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "codeRepository": "https://github.com/nirholas/tweet-price", "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"}}</script>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <style>
   :root{--bg:#0a0b0e;--panel:#12141a;--line:#1e2230;--txt:#e7ecf3;--mut:#8b93a7;--cyan:#22d3ee;--mag:#f472b6;--up:#22c55e;--down:#ef4444}
@@ -366,6 +393,7 @@ function buildChartHtml(payload) {
   #modal .badge{font-weight:700;padding:1px 6px;border-radius:5px;font-size:10px}
 </style></head>
 <body>
+<noscript><p style="padding:18px;font:14px/1.5 system-ui,sans-serif">This chart needs JavaScript. It plots every X post from @trythreews and @nichxbt as an avatar bubble on the $THREE/SOL candles and shows the price return 1, 4 and 24 hours after each post. Source and method: https://github.com/nirholas/tweet-price</p></noscript>
 <header>
   <h1>three.ws · <span style="color:var(--mut)">posts vs $THREE</span></h1>
   <span class="price"><span class="live"></span><b id="last">—</b> <span id="chg"></span> · <b id="count">—</b> posts</span>
@@ -636,6 +664,11 @@ setTF('1h'); render();
   console.log('Fetching hourly OHLCV…');
   const hourly = await fetchOhlcv('hour', 1, earliestSec);
   console.log(`Got ${hourly.length} hourly candles (${new Date(hourly[0][0] * 1000).toISOString()} → ${new Date(hourly.at(-1)[0] * 1000).toISOString()})`);
+
+  const tooOld = posts.filter((p) => p.ms / 1000 < hourly[0][0]).length;
+  if (tooOld > 0) {
+    console.warn(`WARNING: ${tooOld} of ${posts.length} posts are older than the first candle (${new Date(hourly[0][0] * 1000).toISOString()}) and cannot be scored. The GeckoTerminal public API serves only the last 180 days of OHLCV. Do not overwrite committed out/chart.* with this run if you want to keep the longer history.`);
+  }
 
   const snap = await getJson(`https://api.dexscreener.com/latest/dex/tokens/${THREE_MINT}`).catch(() => null);
   const snapPair = snap?.pairs?.[0];
