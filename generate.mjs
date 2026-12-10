@@ -294,18 +294,18 @@ function buildChartHtml(payload) {
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Posts vs $THREE price: every X post plotted on the candles</title>
 <meta name="description" content="Interactive $THREE/SOL candlestick chart (15m, 1h, 1d) with every X post from @trythreews and @nichxbt plotted as an avatar bubble, plus the measured +1h, +4h and +24h price return after each post."/>
-<link rel="canonical" href="https://three.surf/"/>
+<link rel="canonical" href="https://nirholas.github.io/tweet-price/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="tweet-price"/>
-<meta property="og:url" content="https://three.surf/"/>
+<meta property="og:url" content="https://nirholas.github.io/tweet-price/"/>
 <meta property="og:title" content="Posts vs $THREE price: every X post plotted on the candles"/>
 <meta property="og:description" content="Interactive $THREE/SOL candlestick chart (15m, 1h, 1d) with every X post from @trythreews and @nichxbt plotted as an avatar bubble, plus the measured +1h, +4h and +24h price return after each post."/>
-<meta property="og:image" content="https://three.surf/assets/trythreews.jpg"/>
+<meta property="og:image" content="https://nirholas.github.io/tweet-price/assets/trythreews.jpg"/>
 <meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Posts vs $THREE price: every X post plotted on the candles"/>
 <meta name="twitter:description" content="Interactive $THREE/SOL candlestick chart (15m, 1h, 1d) with every X post from @trythreews and @nichxbt plotted as an avatar bubble, plus the measured +1h, +4h and +24h price return after each post."/>
-<meta name="twitter:image" content="https://three.surf/assets/trythreews.jpg"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "tweet-price", "description": "Interactive $THREE/SOL candlestick chart (15m, 1h, 1d) with every X post from @trythreews and @nichxbt plotted as an avatar bubble, plus the measured +1h, +4h and +24h price return after each post.", "url": "https://three.surf/", "image": "https://three.surf/assets/trythreews.jpg", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "codeRepository": "https://github.com/nirholas/tweet-price", "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"}}</script>
+<meta name="twitter:image" content="https://nirholas.github.io/tweet-price/assets/trythreews.jpg"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "tweet-price", "description": "Interactive $THREE/SOL candlestick chart (15m, 1h, 1d) with every X post from @trythreews and @nichxbt plotted as an avatar bubble, plus the measured +1h, +4h and +24h price return after each post.", "url": "https://nirholas.github.io/tweet-price/", "image": "https://nirholas.github.io/tweet-price/assets/trythreews.jpg", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "codeRepository": "https://github.com/nirholas/tweet-price", "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"}}</script>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <style>
   :root{--bg:#0a0b0e;--panel:#12141a;--line:#1e2230;--txt:#e7ecf3;--mut:#8b93a7;--cyan:#22d3ee;--mag:#f472b6;--up:#22c55e;--down:#ef4444}

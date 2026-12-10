@@ -6,7 +6,7 @@ tweet-price is a public repository by nirholas about the $THREE token. It has no
 
 ## Docs
 
-- [Live chart](https://three.surf/): the interactive candlestick chart
+- [Live chart](https://nirholas.github.io/tweet-price/): the interactive candlestick chart
 - [README](https://github.com/nirholas/tweet-price/blob/HEAD/README.md): quick start, method, findings and FAQ
 - [How returns are measured](https://github.com/nirholas/tweet-price/blob/HEAD/README.md#how-returns-are-measured)
 - [Key findings](https://github.com/nirholas/tweet-price/blob/HEAD/README.md#key-findings-original-posts-only-apr-29-to-jun-18-2026-n405)

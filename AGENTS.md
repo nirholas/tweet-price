@@ -6,7 +6,7 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 tweet-price-charts correlates the X posts of @trythreews and @nichxbt with the $THREE/SOL price and publishes an interactive candlestick chart with each post as an avatar bubble.
 
-- Live chart: https://three.surf/ (GitHub Pages from the repo root, custom domain in `CNAME`)
+- Live chart: https://nirholas.github.io/tweet-price/ (GitHub Pages from the repo root). `CNAME` names three.surf, which GitHub says is claimed by another Pages site, so three.surf serves a stale copy; do not point canonical URLs at it
 - Source: https://github.com/nirholas/tweet-price
 - Language: Node.js (ESM, no dependencies). Needs Node `^22.20.0` or `>=24.5.0`.
 - License: none declared. Do not add one.
@@ -18,7 +18,7 @@ tweet-price-charts correlates the X posts of @trythreews and @nichxbt with the $
 - `out/`: generated `chart.html`, `chart.json`, `chart.csv`, plus an older `*-with-replies.*` run
 - `data/`: scraped tweet JSON, the input
 - `assets/`: avatars embedded into the chart as base64
-- `robots.txt`, `sitemap.xml`, `.well-known/security.txt`, `llms.txt`, `llms-full.txt`: crawler files served from the site root
+- `sitemap.xml`, `llms.txt`, `llms-full.txt`: crawler files served from the Pages root (robots.txt has no effect on a project site)
 - `.github/workflows/refresh.yml`: daily refresh workflow. Do not edit anything under `.github/workflows/`
 
 ## Setup

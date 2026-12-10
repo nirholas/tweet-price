@@ -2,11 +2,11 @@
 
 tweet-price-charts is a zero-dependency Node.js script and a published web chart that line up every X post from @trythreews and @nichxbt against the $THREE price candles, plotting each post as an avatar bubble and measuring the price move 1, 4 and 24 hours afterwards. It is inspired by [rohunvora/tweet-price-charts](https://github.com/rohunvora/tweet-price-charts).
 
-**Live chart:** https://three.surf/ (served by GitHub Pages from the root `index.html`).
+**Live chart:** https://nirholas.github.io/tweet-price/ (served by GitHub Pages from the root `index.html`; see the FAQ about `three.surf`).
 
 ## Quick start
 
-Open the chart: visit https://three.surf/, or open `index.html` from a clone in any browser. All post data and avatars are baked into the file; it loads the TradingView `lightweight-charts` library from unpkg and asks GeckoTerminal for the latest price, so it needs network access.
+Open the chart: visit https://nirholas.github.io/tweet-price/, or open `index.html` from a clone in any browser. All post data and avatars are baked into the file; it loads the TradingView `lightweight-charts` library from unpkg and asks GeckoTerminal for the latest price, so it needs network access.
 
 Rebuild it from the committed tweet files (Node `^22.20.0` or `>=24.5.0`, no `npm install` needed):
 
@@ -86,7 +86,7 @@ A Node.js script (`generate.mjs`) plus the chart it produces. It correlates the 
 
 ### Where is the live chart?
 
-https://three.surf/, served from `index.html` in this repository by GitHub Pages (the `CNAME` file sets the domain).
+https://nirholas.github.io/tweet-price/, served from `index.html` in this repository by GitHub Pages. The `CNAME` file names `three.surf`, but GitHub reports that domain as already claimed by another Pages site, so `three.surf` currently serves an older copy of the chart. Use the `github.io` address until the domain is verified for this repository.
 
 ### How is the post return calculated?
 

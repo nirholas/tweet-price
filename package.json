@@ -17,7 +17,7 @@
     "data-visualization",
     "event-study"
   ],
-  "homepage": "https://three.surf/",
+  "homepage": "https://nirholas.github.io/tweet-price/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nirholas/tweet-price.git"
